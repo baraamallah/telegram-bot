@@ -4,6 +4,8 @@ import os
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+DEFAULT_HEALTH_PORT = 8080
+
 
 class HealthHandler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:
@@ -24,10 +26,7 @@ class HealthHandler(BaseHTTPRequestHandler):
 
 
 def start_health_server_from_env() -> None:
-    port = os.getenv("PORT") or os.getenv("HEALTH_PORT")
-    if not port:
-        return
-
+    port = os.getenv("PORT") or os.getenv("HEALTH_PORT") or str(DEFAULT_HEALTH_PORT)
     server = ThreadingHTTPServer(("0.0.0.0", int(port)), HealthHandler)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()

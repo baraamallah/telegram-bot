@@ -45,6 +45,7 @@ Set these environment variables in your hosting platform:
 ```text
 TELEGRAM_BOT_TOKEN=your-telegram-token
 SPORTMONKS_API_TOKEN=your-sportmonks-token
+PORT=8080
 POLL_INTERVAL_SECONDS=45
 ```
 
@@ -54,5 +55,5 @@ Use this start command:
 python main.py
 ```
 
-The included `Procfile` uses the same command. If the platform sets a `PORT`
-environment variable, the bot also starts a small health endpoint on `/health`.
+The included `Procfile` uses the same command. The bot starts a small health
+endpoint on `/health` and binds to `PORT`, defaulting to `8080`.

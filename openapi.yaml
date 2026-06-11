@@ -1,0 +1,27 @@
+openapi: 3.0.3
+info:
+  title: SharhabilScore Bot Health API
+  version: 1.0.0
+paths:
+  /:
+    get:
+      summary: Health check
+      responses:
+        "200":
+          description: Bot process is running
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: ok
+  /health:
+    get:
+      summary: Health check
+      responses:
+        "200":
+          description: Bot process is running
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: ok
